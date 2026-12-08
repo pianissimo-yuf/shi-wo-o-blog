@@ -31,7 +31,7 @@ nav .sticker-projects>img{width:429.38px;left:-229.45px;top:-23.56px}
 .tile i.sticker-projects>img{width:271.18px;left:-144.92px;top:-14.88px}
 nav .sticker-about>img{width:397.71px;left:-297.27px;top:-17.55px}
 .tile i.sticker-about>img{width:251.19px;left:-187.75px;top:-11.08px}
-.tile i.sticker-guestbook>img{width:224.68px;left:-117.78px;top:-60.62px}</style>
+.tile i.sticker-guestbook>img{width:224.68px;left:-117.78px;top:-60.62px}.markdown-body img{max-width:100%;height:auto}.markdown-body pre{padding:1rem;overflow:auto;background:var(--bg);border-radius:10px}.markdown-body blockquote{margin-inline:0;padding-inline:1rem;border-inline-start:3px solid var(--line)}.markdown-body a{text-decoration:underline}.markdown-body table{display:block;overflow:auto;border-collapse:collapse}.markdown-body :is(th,td){padding:.5rem;border:1px solid var(--line)}</style>
 <header><div class="wrap bar"><nav aria-label="主导航"><a href="#home" aria-label="Home" title="Home"><span class="sticker sticker-home" aria-hidden="true"></span></a><a href="#blog" aria-label="Blog" title="Blog"><span class="sticker sticker-blog" aria-hidden="true"></span></a><a href="#projects" aria-label="Projects" title="Projects"><span class="sticker sticker-projects" aria-hidden="true"></span></a><a href="#about" aria-label="About" title="About"><span class="sticker sticker-about" aria-hidden="true"></span></a></nav><div class="tools"><button id="search" class="icon" aria-label="搜索">⌕</button><button id="theme" class="icon" aria-label="切换主题">☾</button></div></div></header>
 <main class="wrap" id="main">
 <section id="home"><div class="hero"><div><h1 class="hero-title-art"><img alt="是我哦 · This is me" src="hero-title.png"></h1><p>记录学习、技术、项目和一些奇奇怪怪的想法。</p><div class="actions"><a class="pill primary" href="#blog">去看博客</a><a class="pill outline" href="#projects">我的项目</a></div></div><figure class="photo"><img src="spring.jpg" width="1156" height="1920" alt="樱花下，小新和同伴在跑道上奔跑的三格画面"></figure></div>
@@ -41,19 +41,34 @@ nav .sticker-about>img{width:397.71px;left:-297.27px;top:-17.55px}
 </main>
 <footer class="wrap">是我哦</footer>
 <dialog id="finder"><form method="dialog"><button class="icon close" aria-label="关闭">×</button></form><h2>搜索文章</h2><input type="search" id="query" placeholder="搜索标题或标签" aria-label="搜索标题或标签"><div id="results"></div></dialog>
-<template id="sticker-art"><img alt="" src="nav-stickers.png"></template><script>
+<template id="sticker-art"><img alt="" src="nav-stickers.png"></template><script src="markdown-it.min.js"></script>
+<script>
 const stickerArt=document.getElementById("sticker-art").content.firstElementChild;
 document.querySelectorAll(".sticker").forEach(sticker=>sticker.append(stickerArt.cloneNode()));
 let posts=[];
 const safeText=value=>String(value??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll(String.fromCharCode(34),"&quot;").replaceAll(String.fromCharCode(39),"&#39;");
 async function loadPosts(){
-  const response=await fetch(new URL("posts.json",location.href));
-  if(!response.ok)throw Error("Cannot read posts");
-  const articles=await response.json();
-  posts=articles.filter(p=>p&&/^[a-z0-9-]+$/i.test(p.id)&&/^\d{4}-\d{2}-\d{2}$/.test(p.date))
-    .sort((a,b)=>b.date.localeCompare(a.date)).map(p=>({id:p.id,title:safeText(p.title),date:p.date,tags:safeText(p.tags),body:safeText(p.body).replace(/\r?\n/g,"<br>"),example:p.example}));
-  byId("latest").innerHTML=rows(posts)||"<p>还没有公开文章。</p>";
-  route();
+ const response=await fetch(new URL('posts.json',location.href));
+ if(!response.ok)throw Error('Cannot read posts');
+ const index=await response.json();
+ const markdown=window.markdownit({html:false});
+ const results=await Promise.allSettled(index.map(async entry=>{
+   const file=entry.path;
+   const match=/^posts\/(\d{4}-\d{2}-\d{2})-(.+)\.md$/i.exec(file);
+   if(!match)return null;
+   const response=await fetch(new URL(file.split('/').map(encodeURIComponent).join('/'),location.href));
+   if(!response.ok)throw Error('Cannot read '+file);
+   const source=(await response.text()).replace(/^\uFEFF/,'').trimStart();
+   const heading=/^# +([^\r\n]+)(?:\r?\n|$)/.exec(source);
+   const body=heading?source.slice(heading[0].length):source;
+   return {id:encodeURIComponent(match[2]),title:safeText(heading?.[1]?.trim()||match[2]),date:match[1],
+     tags:safeText(entry.tags),example:entry.example,body:markdown.render(body)};
+ }));
+ posts=results.flatMap(result=>result.status==='fulfilled'&&result.value?[result.value]:[])
+   .sort((a,b)=>b.date.localeCompare(a.date));
+ byId('latest').innerHTML=rows(posts)||'<p>还没有公开文章。</p>';
+ if(results.some(result=>result.status==='rejected'))byId('latest').insertAdjacentHTML('beforeend','<p>部分文章加载失败，请刷新重试。</p>');
+ route();
 }
 const rows=items=>items.map(post=>'<a class="row" href="#post-'+post.id+'"><span><strong>'+post.title+'</strong><small>'+post.tags+'</small></span><time datetime="'+post.date+'">'+post.date.slice(5)+'</time></a>').join('');
 const byId=id=>document.getElementById(id);
@@ -84,7 +99,7 @@ function route(){
    about:'<h2>About</h2><p>欢迎来到 是我哦。这里记录学习、技术、项目和一些奇奇怪怪的想法。</p>',
    guestbook:'<h2>Guestbook</h2><p class="muted">留言会保存在当前浏览器。</p><form id="guest-form"><label for="message">留言</label><textarea id="message" rows="4" maxlength="500" required></textarea><button class="pill primary">保存留言</button></form><p id="guest-status" role="status"></p><div id="messages"></div>'
  };
- const content=post?'<a href="#blog">返回博客</a><h2>'+post.title+'</h2><small>'+(post.example?'示例文章 · ':'')+post.tags+'</small><p>'+post.body+'</p>':pages[key];
+ const content=post?'<a href="#blog">返回博客</a><h2>'+post.title+'</h2><small>'+(post.example?'示例文章 · ':'')+post.tags+'</small><div class="markdown-body">'+post.body+'</div>':pages[key];
  home.hidden=Boolean(content);page.hidden=!content;page.innerHTML=content||'';
  document.querySelectorAll('nav a').forEach(link=>{if(link.hash==='#'+(post?'blog':content?key:'home'))link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')});
  if(key==='guestbook')showGuests();

@@ -1,18 +1,17 @@
+---
+layout: null
+---
 [
-  {
-    "id": "ai",
-    "title": "最近在折腾的 AI 小项目",
-    "date": "2026-12-07",
-    "tags": "#AI　#项目记录",
-    "body": "一个小项目可以从一件重复做的事开始。先选好输入和想要的输出，再用几条真实例子验证。遇到不稳定的结果，就把它记下来，留给下一轮迭代。",
-    "example": true
-  },
-  {
-    "id": "reading",
-    "title": "读《罪与罚》的一些感想",
-    "date": "2026-12-05",
-    "tags": "#阅读　#思考",
-    "body": "重读《罪与罚》时，可以留意拉斯柯尔尼科夫如何解释自己的行为，以及他和身边的人说话时，这套解释又怎样一点点失去说服力。",
-    "example": true
-  }
+{%- assign prefix = '/posts/' -%}
+{%- assign first = true -%}
+{%- for file in site.static_files -%}
+  {%- assign path_prefix = file.path | slice: 0, 7 -%}
+  {%- if path_prefix == prefix and file.extname == '.md' -%}
+    {%- unless first -%},{%- endunless -%}
+    {%- assign first = false -%}
+    {%- assign relative = file.path | remove_first: '/' -%}
+    {%- assign meta = site.data.post_metadata[file.name] -%}
+    {"path":{{ relative | jsonify }},"tags":{{ meta.tags | default: '' | jsonify }},"example":{{ meta.example | default: false | jsonify }}}
+  {%- endif -%}
+{%- endfor -%}
 ]
