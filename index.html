@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>是我哦</title>
+<meta name="description" content="记录学习、技术、项目和一些奇奇怪怪的想法。">
+<style>
+:root{color-scheme:light;--bg:#fcf7f2;--paper:#fffcf8;--ink:#241e1c;--muted:#74645f;--line:#eaded7;--red:#c83237;--blush:#f7dedd}html.dark{color-scheme:dark;--bg:#221d20;--paper:#30272b;--ink:#fff2ed;--muted:#d7bcb9;--line:#59434a;--red:#ff9398;--blush:#4d2f36}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 100% 20%,var(--blush),transparent 32%),var(--bg);color:var(--ink);font:16px system-ui,"Microsoft YaHei",sans-serif}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button,.pill{cursor:pointer}button{color:inherit}.wrap{width:min(1220px,92%);margin:auto}header{border-bottom:1px solid var(--line)}.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}.brand{font-weight:850;font-size:1.25rem;white-space:nowrap}nav,.tools,.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}nav a,.pill,.icon{padding:.65rem 1rem;border-radius:999px;border:1px solid transparent}nav a[aria-current],.primary{background:var(--red);color:var(--paper);font-weight:700}.outline,.icon{border-color:var(--line);background:var(--paper)}button:hover,a:hover{filter:brightness(.94)}:focus-visible{outline:2px solid var(--red);outline-offset:4px}.hero{min-height:450px;display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:28px;padding:32px 5% 40px}.eyebrow,small,.muted{color:var(--muted)}h1{font-size:clamp(3rem,7vw,6rem);letter-spacing:-.075em;line-height:.95;margin:.25em 0 .36em}h1 span{display:inline-block;position:relative}h1 span:after{content:"";position:absolute;z-index:-1;left:0;right:-2%;bottom:-.12em;height:.12em;background:var(--red);border-radius:70% 30% 45% 50%;transform:rotate(-1deg);opacity:.8}.hero p{font-size:1.13rem;line-height:1.7;margin:0 0 1.5rem}.photo{position:relative;justify-self:center;width:min(260px,87%);margin:0;transform:rotate(-5deg);background:#fff;padding:10px 10px 19px;box-shadow:5px 12px 28px #44222c38}.photo:before{content:"";position:absolute;top:0;left:-21px;width:82px;height:23px;background:#f69da5b3;transform:rotate(-32deg)}.photo img{display:block;width:100%;height:auto}.tiles,.lower{display:grid;gap:20px}.tiles{grid-template-columns:repeat(4,1fr);margin-bottom:24px}.lower{grid-template-columns:1.6fr 1fr}.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 3px 14px #67382308}.tile{display:flex;gap:14px;align-items:center}.tile i,.thumb{display:grid;place-items:center;background:var(--blush);color:var(--red);border-radius:13px;width:48px;height:48px;font:700 1.45rem system-ui;flex:none}.tile strong{font-size:1.2rem;display:block;margin-bottom:4px}h2{margin:0 0 16px}.row{display:flex;gap:14px;align-items:center;padding:13px 0}.row+.row{border-top:1px solid var(--line)}.row small{display:block;margin-top:4px}.row time{margin-left:auto;color:var(--muted)}.panel{margin:32px auto;max-width:830px}.panel p,.panel li{line-height:1.85}footer{margin:36px 0 20px;color:var(--muted);text-align:center}dialog{border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--ink);width:min(92%,520px);padding:24px}dialog::backdrop{background:#190c1275}input,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;color:inherit;background:var(--bg);margin:8px 0}audio{width:100%;margin:10px 0}.close{float:right}.notice{margin:8px 0}.screen-reader{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}@media(max-width:850px){.tiles{grid-template-columns:repeat(2,1fr)}.bar{flex-wrap:wrap;padding:10px 0}.bar nav{order:3;width:100%}}@media(max-width:610px){.hero,.lower{grid-template-columns:1fr}.hero{padding:32px 3%;gap:30px}.photo{width:min(215px,75%)}.tiles{gap:10px}.tile{padding:12px;gap:8px}.tile i{width:32px;height:32px;font-size:1rem}.row time{font-size:.8rem}.bar nav a{padding:.45rem .7rem}}
+#home{--home-photo:url("home-background.jpg")}
+#home .hero{margin:18px 0 24px;border-radius:26px;background-image:linear-gradient(90deg,#fcf7f2f5 0%,#fcf7f2dc 32%,#fcf7f250 67%,#fcf7f218),var(--home-photo);background-size:cover;background-position:center bottom}
+#home h1 span:after{z-index:0}
+.dark #home .hero{background-image:linear-gradient(90deg,#221d20f7 0%,#221d20df 32%,#221d2066 67%,#221d2033),var(--home-photo)}
+.theme-player{display:block;width:100%;aspect-ratio:16/9;min-height:180px;margin:14px 0;border:0;border-radius:12px;background:#181418}.music-local summary{cursor:pointer;color:var(--muted)}
+@media(max-width:610px){#home .hero{padding-inline:6%;background-image:linear-gradient(180deg,#fcf7f2fa 0%,#fcf7f2df 40%,#fcf7f235 100%),var(--home-photo)}.dark #home .hero{background-image:linear-gradient(180deg,#221d20fa 0%,#221d20df 40%,#221d2055 100%),var(--home-photo)}}
+#home h1.hero-title-art{position:relative;width:min(100%,510px);aspect-ratio:1280/485;margin:16px 0 22px;overflow:hidden}#home .hero-title-art img{display:block;position:absolute;width:131%;max-width:none;height:auto;left:-16.5%;top:-40%}
+
+.bar nav{gap:clamp(4px,1.4vw,18px)} .bar nav a{padding:3px 4px;border-radius:14px;transition:transform .18s ease}.bar nav a:hover{transform:translateY(-2px)} .bar nav a[aria-current]{background:none;border-color:transparent}.bar nav a[aria-current] .sticker{filter:drop-shadow(0 2px 2px #6d322c32)} .sticker,.tile i.sticker{display:block;flex:none;background-color:transparent;background-image:var(--nav-stickers);background-repeat:no-repeat;border-radius:0} @media(max-width:400px){.bar nav a{padding-inline:0}.bar nav .sticker{zoom:.88}}
+nav .sticker-home{width:76.00px;height:72.76px;background-size:412.31px 206.15px;background-position:-26.26px -18.19px}
+nav .sticker-blog{width:76.00px;height:77.07px;background-size:478.10px 239.05px;background-position:-149.57px -27.04px}
+.tile i.sticker-blog{width:48.00px;height:30.74px;background-size:301.96px 150.98px;background-position:-94.47px -17.08px}
+nav .sticker-projects{width:76.00px;height:69.46px;background-size:429.38px 214.69px;background-position:-229.45px -23.56px}
+.tile i.sticker-projects{width:48.00px;height:25.46px;background-size:271.18px 135.59px;background-position:-144.92px -14.88px}
+nav .sticker-about{width:76.00px;height:69.51px;background-size:397.71px 198.86px;background-position:-297.27px -17.55px}
+.tile i.sticker-about{width:48.00px;height:29.55px;background-size:251.19px 125.59px;background-position:-187.75px -11.08px}
+.tile i.sticker-guestbook{width:48.00px;height:24.40px;background-size:224.68px 112.34px;background-position:-117.78px -60.62px}
+.bar nav{flex:1;justify-content:center}@media(max-width:850px){.bar nav{flex-basis:100%}.bar .tools{margin-left:auto}}
+.bar .sticker,.tile i.sticker{position:relative;overflow:hidden;background-image:none}.sticker>img{position:absolute;display:block;height:auto;max-width:none}nav .sticker-home>img{width:412.31px;left:-26.26px;top:-18.19px}
+nav .sticker-blog>img{width:478.10px;left:-149.57px;top:-27.04px}
+.tile i.sticker-blog>img{width:301.96px;left:-94.47px;top:-17.08px}
+nav .sticker-projects>img{width:429.38px;left:-229.45px;top:-23.56px}
+.tile i.sticker-projects>img{width:271.18px;left:-144.92px;top:-14.88px}
+nav .sticker-about>img{width:397.71px;left:-297.27px;top:-17.55px}
+.tile i.sticker-about>img{width:251.19px;left:-187.75px;top:-11.08px}
+.tile i.sticker-guestbook>img{width:224.68px;left:-117.78px;top:-60.62px}</style>
+<header><div class="wrap bar"><nav aria-label="主导航"><a href="#home" aria-label="Home" title="Home"><span class="sticker sticker-home" aria-hidden="true"></span></a><a href="#blog" aria-label="Blog" title="Blog"><span class="sticker sticker-blog" aria-hidden="true"></span></a><a href="#projects" aria-label="Projects" title="Projects"><span class="sticker sticker-projects" aria-hidden="true"></span></a><a href="#about" aria-label="About" title="About"><span class="sticker sticker-about" aria-hidden="true"></span></a></nav><div class="tools"><button id="search" class="icon" aria-label="搜索">⌕</button><button id="theme" class="icon" aria-label="切换主题">☾</button></div></div></header>
+<main class="wrap" id="main">
+<section id="home"><div class="hero"><div><h1 class="hero-title-art"><img alt="是我哦 · This is me" src="hero-title.png"></h1><p>记录学习、技术、项目和一些奇奇怪怪的想法。</p><div class="actions"><a class="pill primary" href="#blog">去看博客</a><a class="pill outline" href="#projects">我的项目</a></div></div><figure class="photo"><img src="spring.jpg" width="1156" height="1920" alt="樱花下，小新和同伴在跑道上奔跑的三格画面"></figure></div>
+<div class="tiles"><a class="card tile" href="#blog"><i class="sticker sticker-blog" aria-hidden="true"></i><div><strong>Blog</strong><small>学习笔记 · 读书 · 随想</small></div></a><a class="card tile" href="#projects"><i class="sticker sticker-projects" aria-hidden="true"></i><div><strong>Projects</strong><small>一些有趣的实践项目</small></div></a><a class="card tile" href="#about"><i class="sticker sticker-about" aria-hidden="true"></i><div><strong>About</strong><small>关于我</small></div></a><a class="card tile" href="#guestbook"><i class="sticker sticker-guestbook" aria-hidden="true"></i><div><strong>Guestbook</strong><small>留言与交流</small></div></a></div>
+<div class="lower"><section class="card"><h2>最新文章</h2><div id="latest"></div></section><section class="card"><h2>音乐</h2><strong>我是当红炸子鸡</strong><p class="muted">蜡笔小新 · 主题曲</p><iframe class="theme-player" title="我是当红炸子鸡 · 站内播放器" src="https://player.bilibili.com/player.html?bvid=BV1Sp4y1c7ne&amp;page=5&amp;autoplay=0&amp;danmaku=0" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-presentation" allowfullscreen></iframe><details class="music-local"><summary>播放本地音频</summary><input id="music" type="file" accept="audio/*" aria-label="选择主题曲音频"><audio id="player" controls hidden></audio></details></section></div></section>
+<section id="page" class="panel card" hidden></section>
+</main>
+<footer class="wrap">是我哦</footer>
+<dialog id="finder"><form method="dialog"><button class="icon close" aria-label="关闭">×</button></form><h2>搜索文章</h2><input type="search" id="query" placeholder="搜索标题或标签" aria-label="搜索标题或标签"><div id="results"></div></dialog>
+<template id="sticker-art"><img alt="" src="nav-stickers.png"></template><script>
+const stickerArt=document.getElementById("sticker-art").content.firstElementChild;
+document.querySelectorAll(".sticker").forEach(sticker=>sticker.append(stickerArt.cloneNode()));
+let posts=[];
+const safeText=value=>String(value??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll(String.fromCharCode(34),"&quot;").replaceAll(String.fromCharCode(39),"&#39;");
+async function loadPosts(){
+  const response=await fetch(new URL("posts.json",location.href));
+  if(!response.ok)throw Error("Cannot read posts");
+  const articles=await response.json();
+  posts=articles.filter(p=>p&&/^[a-z0-9-]+$/i.test(p.id)&&/^\d{4}-\d{2}-\d{2}$/.test(p.date))
+    .sort((a,b)=>b.date.localeCompare(a.date)).map(p=>({id:p.id,title:safeText(p.title),date:p.date,tags:safeText(p.tags),body:safeText(p.body).replace(/\r?\n/g,"<br>"),example:p.example}));
+  byId("latest").innerHTML=rows(posts)||"<p>还没有公开文章。</p>";
+  route();
+}
+const rows=items=>items.map(post=>'<a class="row" href="#post-'+post.id+'"><span><strong>'+post.title+'</strong><small>'+post.tags+'</small></span><time datetime="'+post.date+'">'+post.date.slice(5)+'</time></a>').join('');
+const byId=id=>document.getElementById(id);
+const page=byId('page'), home=byId('home'), finder=byId('finder'), query=byId('query');
+byId('latest').textContent='正在加载文章…';
+function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
+function save(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}}
+function showGuests(){
+ const list=byId('messages');
+ for(const message of read('mlw-messages',[])){
+   const p=document.createElement('p');p.textContent=message;list.append(p);
+ }
+ byId('guest-form').onsubmit=event=>{
+   event.preventDefault();
+   const field=byId('message'), value=field.value.trim();
+   if(!value)return;
+   const saved=save('mlw-messages',[...read('mlw-messages',[]),value]);
+   byId('guest-status').textContent=saved?'已保存到此浏览器。':'此浏览器无法保存留言。';
+   if(saved){const p=document.createElement('p');p.textContent=value;list.append(p);field.value=''}
+ };
+}
+function route(){
+ const key=location.hash.slice(1)||'home';
+ const post=posts.find(item=>'post-'+item.id===key);
+ const pages={
+   blog:'<h2>Blog</h2>'+rows(posts),
+   projects:'<h2>Projects</h2><h3>是我哦</h3><p>个人博客，收录学习笔记、项目记录和随想。</p><a class="pill outline" href="#home">回到首页</a>',
+   about:'<h2>About</h2><p>欢迎来到 是我哦。这里记录学习、技术、项目和一些奇奇怪怪的想法。</p>',
+   guestbook:'<h2>Guestbook</h2><p class="muted">留言会保存在当前浏览器。</p><form id="guest-form"><label for="message">留言</label><textarea id="message" rows="4" maxlength="500" required></textarea><button class="pill primary">保存留言</button></form><p id="guest-status" role="status"></p><div id="messages"></div>'
+ };
+ const content=post?'<a href="#blog">返回博客</a><h2>'+post.title+'</h2><small>'+(post.example?'示例文章 · ':'')+post.tags+'</small><p>'+post.body+'</p>':pages[key];
+ home.hidden=Boolean(content);page.hidden=!content;page.innerHTML=content||'';
+ document.querySelectorAll('nav a').forEach(link=>{if(link.hash==='#'+(post?'blog':content?key:'home'))link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')});
+ if(key==='guestbook')showGuests();
+ if(finder.open)finder.close();
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();loadPosts().catch(()=>{byId('latest').textContent='文章加载失败，请刷新。'});
+function results(){
+ const term=query.value.trim().toLowerCase();
+ const found=posts.filter(post=>(post.title+' '+post.tags).toLowerCase().includes(term));
+ byId('results').innerHTML=found.length?rows(found):'<p>没有找到相关文章。</p>';
+}
+byId('search').onclick=()=>{results();finder.showModal();query.focus()};
+byId('results').addEventListener('click',event=>{if(event.target.closest('a')&&finder.open)finder.close()});
+query.addEventListener('input',results);
+function theme(dark){
+ document.documentElement.classList.toggle('dark',dark);
+ byId('theme').textContent=dark?'☀':'☾';
+ byId('theme').setAttribute('aria-pressed',String(dark));
+}
+theme(read('mlw-dark',matchMedia('(prefers-color-scheme: dark)').matches));
+byId('theme').onclick=()=>{const dark=!document.documentElement.classList.contains('dark');theme(dark);save('mlw-dark',dark)};
+let audioUrl;
+byId('music').onchange=event=>{
+ const file=event.target.files[0];if(!file)return;
+ if(audioUrl)URL.revokeObjectURL(audioUrl);
+ audioUrl=URL.createObjectURL(file);
+ const player=byId('player');player.src=audioUrl;player.hidden=false;player.play().catch(()=>{});
+};
+</script>
+</html>
+
+
+
+
+
+
+
